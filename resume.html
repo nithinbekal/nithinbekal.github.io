@@ -5,206 +5,218 @@ layout: none
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name=viewport content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Nithin Bekal">
-    <meta name="description" content="Resume - Nithin Bekal, Ruby programmer">
-    <title>Nithin Bekal's Resume - Software developer (Ruby, Rails, Elixir)</title>
+    <meta name="description" content="Resume of Nithin Bekal, staff software engineer and former technical lead for Shopify’s Online Store 2.0.">
+    <title>Nithin Bekal — Resume</title>
     <style>
-      .clearfix{*zoom:1}
-      .clearfix:before,.clearfix:after{content:' ';display:table}
-      .clearfix:after{clear:both}
-
-      .text-right { text-align: right; }
-      .text-muted { color: #666; }
-
-      .col-4, .col-8 { float: left; }
-
-      .col-4 { width: 33%; }
-      .col-8 { width: 66%; }
-
-      #container {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 14px;
-        margin: 20px auto;
-        line-height: 1.4em;
-        max-width: 650px;
-        padding: 20px 40px;
+      :root {
+        color-scheme: light;
+        --ink: #202a35;
+        --muted: #536273;
+        --accent: #176b63;
+        --rule: #dce5e4;
+        --ground: #fafbfa;
       }
 
-      .page-break { page-break-after: always; }
+      * { box-sizing: border-box; }
 
-      #header h2 { margin: 0; padding: 0 0 5px 0; }
-      #header a { color: #666; text-decoration: none; }
-
-      .overview {
-        font-size: 1.2em;
-        line-height: 1.6em;
-        padding-top: 0.5em;
+      body {
+        margin: 0;
+        background: var(--ground);
+        color: var(--ink);
+        font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
 
-      .experience-list { margin: 0 0 30px 0; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-      .experience-list h3 {
-        border-bottom: 1px solid #ddd;
-        color: #666;
-        padding: 0 0 5px 0;
+      .resume {
+        width: min(100% - 40px, 850px);
+        margin: 32px auto;
+        padding: 44px 72px 64px;
+      }
+
+      .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        line-height: 1.05;
+        letter-spacing: -0.055em;
+      }
+
+      .headline { margin: 10px 0 0; color: var(--muted); font-size: 1.02rem; }
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        font-size: .9rem;
+        font-style: normal;
+      }
+      .contact a { color: var(--muted); }
+
+      .summary {
+        margin: 18px 0 0;
+        color: #344453;
+      }
+
+      section { margin-top: 34px; }
+      .summary + section { margin-top: 24px; }
+      h2 {
+        margin: 0 0 17px;
+        color: var(--accent);
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .14em;
         text-transform: uppercase;
       }
 
-      .experience-list ul li { margin: 5px 0; }
+      .job { padding: 0 0 22px; margin: 0 0 22px; border-bottom: 1px solid var(--rule); }
+      .job:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+      .job-heading { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
+      .company { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+      .role { color: var(--muted); font-weight: 400; }
+      .dates { flex: 0 0 auto; color: var(--muted); font-size: .88rem; }
+      .job ul { margin: 10px 0 0; padding-left: 19px; color: #344453; }
+      .job li { padding-left: 3px; margin: 4px 0; }
+      .job p { margin: 8px 0 0; color: #344453; }
 
-      .experience { margin: 30px 0; }
-      .experience .details { padding: 0 0 5px 0; }
+      .community { margin: 0; padding-left: 19px; color: #344453; }
+      .community li { padding-left: 3px; }
+      .community li + li { margin-top: 7px; }
+      .community strong { color: var(--ink); }
 
-      .experience .company {
-        display: inline-block;
-        font-weight: bold;
-        width: 40%;
+      @media screen {
+        .masthead { border-bottom: 1px solid var(--rule); }
+        h2 {
+          font-size: .95rem;
+          letter-spacing: .02em;
+          text-transform: none;
+        }
+        .job:not(:last-child) {
+          padding-bottom: 18px;
+          margin-bottom: 30px;
+        }
       }
-      .experience .role { text-align: center; }
-      .experience .when { text-align: right; }
-      .experience .role,
-      .experience .when {
-        color: #666;
-        display: inline-block;
-        font-size: 13px;
-        width: 28%;
+
+      @media (max-width: 620px) {
+        .resume { width: 100%; margin: 0; padding: 28px 24px 44px; }
+        .masthead { display: block; }
+        .contact { margin-top: 12px; }
+        .job-heading { display: block; }
+        .job-heading .dates { display: block; margin-top: 3px; }
+      }
+
+      @media print {
+        @page { margin: 14mm 16mm; }
+        body { background: #fff; font-size: 11pt; line-height: 1.48; }
+        .resume { width: 100%; margin: 0; padding: 0; }
+        .masthead { padding-bottom: 8px; }
+        h1 { font-size: 24pt; }
+        .headline { margin-top: 4px; }
+        .headline, .contact, .dates { font-size: 9.5pt; }
+        .summary { margin-top: 12px; }
+        section, .summary + section { margin-top: 24px; }
+        h2 { margin-bottom: 10px; }
+        .company { font-size: 12pt; }
+        .job { padding-bottom: 12px; margin-bottom: 12px; }
+        .job p, .job ul { margin-top: 4px; }
+        .job li { margin-block: 3px; }
+        .community li + li { margin-top: 4px; }
+        h2, .job-heading { break-after: avoid; }
+        .job li, .job p, .community li { break-inside: avoid; }
+        a { color: inherit; text-decoration: none; }
       }
     </style>
     {% include analytics.html %}
   </head>
-
   <body>
-
-    <div id="container">
-      <div id="header" class="clearfix">
-        <div class="col-8">
-          <h2>NITHIN BEKAL</h2>
-          <span class="text-muted">nithinbekal@gmail.com</span>
+    <main class="resume">
+      <header class="masthead">
+        <div>
+          <h1>Nithin Bekal</h1>
+          <p class="headline">Staff Software Engineer</p>
         </div>
-        <div class="col-4">
-          <div class="links text-right">
-            <a href="http://nithinbekal.com/">nithinbekal.com</a><br>
+        <address class="contact">
+          <a href="mailto:nithinbekal@gmail.com">nithinbekal@gmail.com</a>
+          <a href="https://nithinbekal.com">nithinbekal.com</a>
+        </address>
+      </header>
+
+      <p class="summary">
+        I’ve spent nearly two decades building and scaling web applications.
+        At Shopify, I led the technical work across teams on Online Store 2.0 and helped launch Canvas,
+        an AI-powered storefront design tool.
+      </p>
+
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+
+        <article class="job">
+          <div class="job-heading">
+            <h3 class="company">Shopify <span class="role">· Staff Developer</span></h3>
+            <time class="dates" datetime="2017-07">Jul 2017 – Nov 2026</time>
           </div>
-        </div>
-      </div>
-
-      <div id="content">
-
-        <p class="overview text-muted">
-          Software craftsman with over 8 years of experience in shipping web applications
-          using <b>Ruby on Rails</b>.
-          Currently working at Shopify.
-          Previously co-founder of CrowdStudio.in.
-        </p>
-
-        <div class="experience-list">
-          <h3>Skills</h3>
           <ul>
-            <li><b>Proficient</b>: Ruby, Ruby on Rails, Test Driven Development, Git, Vim.</li>
-            <li><b>Actively used</b>: MySQL, Javascript, front-end development.</li>
-            <li><b>Currently learning</b>: Elixir, Phoenix framework.</li>
-            <li><b>Previously used</b>: MongoDB, PostgreSQL, C, PL/SQL.</li>
+            <li>Helped launch Canvas, Shopify’s AI-powered storefront design tool.</li>
+            <li>Served as tech lead for Online Store 2.0, keeping teams aligned from a working prototype in 45 days through launch at Shopify Unite 2021. The release introduced sections on every page, JSON templates, app blocks, and the Dawn theme.</li>
+            <li>Led Functions in Draft Orders, shipped in Winter Editions ’25.</li>
+            <li>Prepared a Rails service to handle 1M requests per minute for Black Friday.</li>
+            <li>Helped migrate the online store editor to React and designed its GraphQL API, one of Shopify’s largest GraphQL APIs at the time.</li>
+            <li>Drove adoption of typed Ruby with Sorbet and RBS across the Online Store organization.</li>
+            <li>Patented the <a href="https://patents.google.com/patent/US11657116B2/en?oq=US+16%2f436442">Override Resolution Engine</a> (US11657116B2).</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="experience-list">
-          <h3>Experience</h3>
-
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">Shopify, Inc.</b>
-              <span class="role">Software Developer</span>
-              <span class="when">July 2017 - present</span>
-            </div>
-            <p></p>
+        <article class="job">
+          <div class="job-heading">
+            <h3 class="company">Red Panthers <span class="role">· Senior Developer</span></h3>
+            <time class="dates" datetime="2017-02">Feb 2017 – Jun 2017</time>
           </div>
+          <p>Mentored junior developers and helped the team adopt test-driven development.</p>
+        </article>
 
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">Red Panthers</b>
-              <span class="role">Senior Developer</span>
-              <span class="when">Feb 2017 - Jun 2017</span>
-            </div>
-            <p></p>
+        <article class="job">
+          <div class="job-heading">
+            <h3 class="company">WowMakers <span class="role">· Co-founder and CTO</span></h3>
+            <time class="dates" datetime="2012-03">Mar 2012 – Sep 2016</time>
           </div>
+          <p>Led the engineering team and oversaw product development for CrowdStudio, a marketplace for logos and graphic design.</p>
+        </article>
 
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">ZeroGravity Technologies</b>
-              <span class="role">Co Founder, CTO</span>
-              <span class="when">Mar 2012 - Sep 2016</span>
-            </div>
-            <p>
-              Led the product development of CrowdStudio.in -
-              a curated logo and graphic design marketplace for startups and small businesses.
-              Developed the website using Rails, improved its usability and SEO performance and deployed the application on AWS.
-              The application uses Rails and MongoDB.
-            </p>
+        <article class="job">
+          <div class="job-heading">
+            <h3 class="company">Tech Mahindra <span class="role">· Technical Associate</span></h3>
+            <time class="dates" datetime="2010-06">Jun 2010 – Jan 2012</time>
           </div>
+          <p>Built features for Ford’s dealer inventory and order processing system and adapted it for a new region.</p>
+        </article>
 
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">Tech Mahindra</b>
-              <span class="role">Technical Associate</span>
-              <span class="when">Jun 2010 - Jan 2012</span>
-            </div>
-            <p>
-              Worked with the application development team at Ford on adding new functionality
-              to an inventory management and order processing system used internally by Ford dealers.
-              Was involved in adding new features and customizing the application for deployment to a new region.
-              Used C, PL/SQL, and Oracle Forms and Reports in the project.
-            </p>
+        <article class="job">
+          <div class="job-heading">
+            <h3 class="company">Foradian Technologies <span class="role">· Software Developer</span></h3>
+            <time class="dates" datetime="2009-06">Jun 2009 – May 2010</time>
           </div>
+          <p>Helped build and deploy early versions of Fedena, an open source school management system built with Ruby on Rails.</p>
+        </article>
+      </section>
 
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">Foradian Technologies</b>
-              <span class="role">Software Developer</span>
-              <span class="when">Jun 2009 - May 2010</span>
-            </div>
-            <p>
-              Worked on Fedena, an open source school management system.
-              Involved in the design, development and deployment of the early versions of the application.
-              Worked with Ruby, Rails, MySQL and front end development on the project.
-            </p>
-          </div>
-
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">Siemens Information Systems Ltd.</b>
-              <span class="role">Systems Engineer</span>
-              <span class="when">Oct 2008 - Jan 2009</span>
-            </div>
-            <p>Joined as a trainee and completed a 3 month long introductory training program on software development.</p>
-          </div>
-        </div> <!-- #experience -->
-
-        <div class="page-break"></div>
-
-        <div class="experience-list">
-          <h3>Community</h3>
-          <ul>
-            <li><b>Rubyconf India</b>: Helped organize the 2016 and 2017 editions of the conference in Kochi.</li>
-            <li><b>Kerala Ruby</b>: Started the Kochi Ruby Meetups in 2012; helped organize meetups and other Ruby events in Kochi till 2017.</li>
-            <li><b>Chennai.rb</b>: Helped organize the Chennai Ruby meetups between 2011-12.</li>
-          </ul>
-        </div>
-
-        <div class="experience-list">
-          <h3>Education</h3>
-          <div class="experience">
-            <div class="details clearfix">
-              <b class="company">P A College of Engineering, Mangalore</b>
-              <span class="role"></span>
-              <span class="when">2004 - 2008</span>
-            </div>
-            <p>Completed Bachelor of Engineering in Electronics and Communication Engineering.</p>
-          </div>
-        </div>
-
-      </div><!--content -->
-    </div><!--container-->
+      <section aria-labelledby="community-heading">
+        <h2 id="community-heading">Community</h2>
+        <ul class="community">
+          <li>Helped organize the 2016 and 2017 editions of RubyConf India in Kochi.</li>
+          <li>Started the Kochi Ruby meetups in 2012 and organized local Ruby events through 2017. Helped organize Chennai.rb meetups in 2011-2012.</li>
+        </ul>
+      </section>
+    </main>
   </body>
 </html>
